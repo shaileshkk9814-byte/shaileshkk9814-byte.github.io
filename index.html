@@ -1,11 +1,87 @@
 <!DOCTYPE html>
-<html>
+<html lang="hi">
 <head>
-  <title>Jan Seva Online</title>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6918197161509942"
-     crossorigin="anonymous"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Media Booster</title>
+<style>
+body{margin:0;font-family:Arial;background:#f4f5fb;color:#20213a}
+header{background:#17172f;color:white;text-align:center;padding:22px}
+.hero{text-align:center;padding:45px 15px;background:#5945c5;color:white}
+button{padding:13px 20px;border:0;border-radius:8px;background:#ffca45;font-weight:bold;margin:8px}
+.container{max-width:700px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin:15px 0;text-align:center}
+#account{display:none}
+</style>
 </head>
 <body>
-  <h1>Jan Seva Online</h1>
+
+<header>
+<h2>🚀 Social Media Booster</h2>
+<p>Grow Your Social Media</p>
+</header>
+
+<div class="hero">
+<h1>Welcome!</h1>
+<p>Promote your content to a real audience.</p>
+<button onclick="login()">Continue with Google</button>
+</div>
+
+<div class="container">
+<div class="card" id="account">
+<h2>Welcome to Your Dashboard</h2>
+<p id="user"></p>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="card" id="services" style="display:none">
+<h2>Choose Your Service</h2>
+<p>Instagram – Content Promotion</p>
+<p>YouTube – Video Promotion</p>
+<p>Facebook – Page Promotion</p>
+</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+apiKey: "AIzaSyCsHRSN6ORcKcj213rIZ5bYKfj9eZ4Mhvw",
+authDomain: "social-media-booster-5f553.firebaseapp.com",
+projectId: "social-media-booster-5f553",
+storageBucket: "social-media-booster-5f553.firebasestorage.app",
+messagingSenderId: "452578573544",
+appId: "1:452578573544:web:3fa7ac654113fc16b15d5d",
+measurementId: "G-DYCJHR5BJJ"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const provider = new firebase.auth.GoogleAuthProvider();
+
+function login(){
+auth.signInWithRedirect(provider).catch(e=>alert(e.message));
+}
+
+auth.getRedirectResult().catch(e=>alert(e.message));
+
+auth.onAuthStateChanged(user=>{
+if(user){
+document.getElementById("account").style.display="block";
+document.getElementById("services").style.display="block";
+document.getElementById("user").textContent=user.displayName+" ("+user.email+")";
+}else{
+document.getElementById("account").style.display="none";
+document.getElementById("services").style.display="none";
+}
+});
+
+function logout(){
+auth.signOut();
+}
+</script>
+
 </body>
 </html>
+
